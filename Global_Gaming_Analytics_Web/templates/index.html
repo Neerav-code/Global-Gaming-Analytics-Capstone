@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Global Gaming Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">G</div><div><strong>GAME<span>DATA</span></strong><small>ANALYTICS STUDIO</small></div></div>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav-item active" href="#overview"><span class="nav-icon">▦</span> Overview</a>
+      <a class="nav-item" href="#charts"><span class="nav-icon">◫</span> Market insights</a>
+      <a class="nav-item" href="#library"><span class="nav-icon">▤</span> Game library</a>
+      <div class="sidebar-bottom"><div class="status-dot"></div><span>Dataset connected</span><small>Historical sales dataset</small></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <b>Gaming overview</b></div><div class="top-actions"><span class="live-pill"><i></i> DATA OVERVIEW</span><div class="avatar">GD</div></div></header>
+      <section class="page-heading" id="overview"><div><p class="eyebrow">GAMING INDUSTRY · DATA EXPLORATION</p><h1>Global Gaming <span>Analytics</span></h1><p class="subtitle">Explore historical game sales, market trends and platform performance.</p></div><div class="heading-note"><span class="note-icon">↗</span><span>Sales data only<br><small>Not live player counts</small></span></div></section>
+      <section class="filters-panel"><div class="filter-heading"><div><strong>Explore the data</strong><small>Adjust filters to update the dashboard</small></div><button id="resetFilters" class="reset-btn">↺ Reset filters</button></div><div class="filter-controls"><label>RELEASE YEAR<div class="range-display"><span id="startYearLabel">—</span><span>to</span><span id="endYearLabel">—</span></div><div class="range-wrap"><input id="startYear" type="range"><input id="endYear" type="range"></div></label><label>GENRE<select id="genreFilter"></select></label><label>PLATFORM<select id="platformFilter"></select></label></div></section>
+      <section class="kpi-grid"><article class="kpi-card"><div class="kpi-top"><span>GLOBAL SALES</span><span class="kpi-icon blue">◈</span></div><div class="kpi-value" id="kpiSales">—</div><div class="kpi-foot">Recorded worldwide sales <b>· millions</b></div></article><article class="kpi-card"><div class="kpi-top"><span>GAME RECORDS</span><span class="kpi-icon violet">▤</span></div><div class="kpi-value" id="kpiRecords">—</div><div class="kpi-foot">Rows in current selection</div></article><article class="kpi-card"><div class="kpi-top"><span>UNIQUE TITLES</span><span class="kpi-icon cyan">◉</span></div><div class="kpi-value" id="kpiGames">—</div><div class="kpi-foot">Distinct game names</div></article><article class="kpi-card"><div class="kpi-top"><span>PLATFORMS</span><span class="kpi-icon orange">⌘</span></div><div class="kpi-value" id="kpiPlatforms">—</div><div class="kpi-foot">Platforms represented</div></article></section>
+      <section class="chart-grid" id="charts"><article class="panel large-panel"><div class="panel-heading"><div><h2>Top 10 best-selling games</h2><p>Titles ranked by recorded global sales</p></div><span class="panel-tag">RANKING</span></div><div class="chart-area ranking"><canvas id="topGamesChart"></canvas></div></article><article class="panel"><div class="panel-heading"><div><h2>Sales by genre</h2><p>Genre contribution to total sales</p></div><span class="panel-tag">GENRE</span></div><div class="chart-area donut"><canvas id="genreChart"></canvas></div></article><article class="panel"><div class="panel-heading"><div><h2>Platform performance</h2><p>Top platforms by global sales</p></div><span class="panel-tag">PLATFORM</span></div><div class="chart-area"><canvas id="platformChart"></canvas></div></article><article class="panel wide-panel"><div class="panel-heading"><div><h2>Regional sales distribution</h2><p>Sales across geographic markets</p></div><span class="panel-tag">REGIONS</span></div><div class="chart-area short"><canvas id="regionChart"></canvas></div></article><article class="panel wide-panel"><div class="panel-heading"><div><h2>Sales through the years</h2><p>Historical sales grouped by release year</p></div><span class="panel-tag">TIMELINE</span></div><div class="chart-area short"><canvas id="yearChart"></canvas></div></article></section>
+      <section class="panel table-panel" id="library"><div class="panel-heading"><div><h2>Game data explorer</h2><p>Highest sales records in the current filtered dataset</p></div><input id="tableSearch" class="search-input" placeholder="⌕  Search titles..."></div><div class="table-wrap"><table><thead><tr><th>GAME TITLE</th><th>PLATFORM</th><th>YEAR</th><th>GENRE</th><th>PUBLISHER</th><th>GLOBAL SALES (M)</th></tr></thead><tbody id="gameTable"></tbody></table></div><div class="table-footer"><span id="tableCount">Showing — records</span><span>Sales shown in millions</span></div></section>
+      <footer>GLOBAL GAMING ANALYTICS <span>·</span> Educational Data Science Capstone <span class="footer-right">Historical dataset · Sales ≠ downloads or active users</span></footer>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
