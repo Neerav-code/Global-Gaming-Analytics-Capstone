@@ -8,13 +8,11 @@ The project uses a **Python Flask** backend and a browser-based interface to pre
 
 ![Global Gaming Popularity Analytics dashboard](screenshots/dashboard.png)
 
-*Dashboard screenshot extracted from the project report (page 3).*
 
 ## Charts and Visual Output
 
 ![Sample sales charts](screenshots/sales-overview.png)
 
-*Sample visual outputs included in the project report (page 4), showing sales by genre and the top 10 games by sales.*
 
 ## Features
 
